@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: diplink
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: OTP_PROVIDER
+        value: dev
+      - key: DEV_SHOW_OTP
+        value: "true"
+      - key: OTP_SECRET
+        generateValue: true
+      - key: PORTFOLIO_PROVIDER
+        value: mock

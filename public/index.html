@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>DipLink – All your investments in one place</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="DipLink brings your stocks, mutual funds, ETFs, gold and bonds into one dashboard.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main id="flow"><div class="card fl" id="fc">Loading…</div></main>
+
+<div class="wrap" id="app" hidden>
+  <header>
+    <div class="brand" id="brandH"></div>
+    <div class="who"><span id="whoTxt"></span><button class="out" id="out">Revoke access</button></div>
+  </header>
+  <div class="grid">
+    <section class="card" style="position:relative">
+      <div class="charthead">
+        <div>
+          <h2>Total portfolio value</h2>
+          <div class="big" id="total"></div>
+          <div class="row" id="stats"></div>
+        </div>
+        <div class="tabs" id="ranges" role="group" aria-label="Chart range"></div>
+      </div>
+      <svg id="line" role="img" aria-label="Portfolio value over time"></svg>
+      <div class="tip" id="tip"></div>
+      <p class="foot">The trend line is illustrative until historical price data is connected.</p>
+    </section>
+    <section class="card">
+      <h2>Where your money is</h2>
+      <div class="donutwrap">
+        <svg id="donut" viewBox="0 0 170 170" role="img" aria-label="Allocation by asset class"></svg>
+        <div class="legend" id="legend"></div>
+      </div>
+      <p class="foot">Select an asset class to filter the holdings below.</p>
+    </section>
+  </div>
+  <section class="card" style="margin-top:16px">
+    <div class="tools">
+      <div class="tabs" id="filters" role="group" aria-label="Asset class filter"></div>
+      <input type="search" id="q" placeholder="Search holdings" aria-label="Search holdings">
+    </div>
+    <div class="tbl"><table><thead><tr id="thead"></tr></thead><tbody id="body"></tbody></table></div>
+    <p class="foot" id="note">Select a row for units, average cost and price.</p>
+  </section>
+</div>
+<script src="/app.js"></script>
+</body>
+</html>
