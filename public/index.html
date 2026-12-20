@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>DipLink – All your investments in one place</title>
+<title>DipLink – Your investments in one place</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="DipLink brings your stocks, mutual funds, ETFs, gold and bonds into one dashboard.">
+<meta name="robots" content="noindex">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css">
@@ -15,21 +15,17 @@
 <div class="wrap" id="app" hidden>
   <header>
     <div class="brand" id="brandH"></div>
-    <div class="who"><span id="whoTxt"></span><button class="out" id="out">Revoke access</button></div>
+    <div class="who"><span id="whoTxt">Private dashboard</span><button class="out" id="out">Sign out</button></div>
   </header>
+
   <div class="grid">
     <section class="card" style="position:relative">
-      <div class="charthead">
-        <div>
-          <h2>Total portfolio value</h2>
-          <div class="big" id="total"></div>
-          <div class="row" id="stats"></div>
-        </div>
-        <div class="tabs" id="ranges" role="group" aria-label="Chart range"></div>
-      </div>
-      <svg id="line" role="img" aria-label="Portfolio value over time"></svg>
+      <h2>Total portfolio value</h2>
+      <div class="big" id="total"></div>
+      <div class="row" id="stats"></div>
+      <svg id="line" role="img" aria-label="Portfolio value history"></svg>
       <div class="tip" id="tip"></div>
-      <p class="foot">The trend line is illustrative until historical price data is connected.</p>
+      <p class="foot">History is recorded each day you update your data.</p>
     </section>
     <section class="card">
       <h2>Where your money is</h2>
@@ -37,16 +33,56 @@
         <svg id="donut" viewBox="0 0 170 170" role="img" aria-label="Allocation by asset class"></svg>
         <div class="legend" id="legend"></div>
       </div>
-      <p class="foot">Select an asset class to filter the holdings below.</p>
     </section>
   </div>
+
+  <details class="card manage" id="manage" style="margin-top:16px">
+    <summary>Add or update your data</summary>
+    <div class="sec">
+      <h3>1. Mutual funds from your MFCentral statement</h3>
+      <p>Upload the detailed CAS PDF and enter its password. The file is read once and not stored. Your holdings stay in this browser.</p>
+      <div class="frm">
+        <div><label for="casFile">CAS PDF</label><input class="f" type="file" id="casFile" accept="application/pdf"></div>
+        <div><label for="casPw">PDF password</label><input class="f" type="password" id="casPw" autocomplete="off"></div>
+        <div><button class="btn sm" id="casGo">Read statement</button></div>
+      </div>
+      <div class="msg" id="casMsg" role="status"></div>
+      <button class="btn ghost sm" id="navGo">Refresh latest NAVs</button>
+      <div class="msg" id="navMsg" role="status"></div>
+    </div>
+    <div class="sec">
+      <h3>2. Add a stock, ETF, gold or bond</h3>
+      <p>Enter the current price yourself. Select a holding in the table to update its price later.</p>
+      <div class="frm">
+        <div><label for="mName">Name</label><input class="f" id="mName" placeholder="e.g. Reliance Industries"></div>
+        <div><label for="mCls">Type</label><select class="f" id="mCls"></select></div>
+        <div><label for="mQty">Quantity</label><input class="f" id="mQty" inputmode="decimal"></div>
+        <div><label for="mAvg">Average buy price (₹)</label><input class="f" id="mAvg" inputmode="decimal"></div>
+        <div><label for="mPrice">Current price (₹)</label><input class="f" id="mPrice" inputmode="decimal"></div>
+        <div><button class="btn sm" id="mAdd">Add holding</button></div>
+      </div>
+      <div class="msg" id="mMsg" role="status"></div>
+    </div>
+    <div class="sec">
+      <h3>3. Import from a CSV file</h3>
+      <p>Columns in this order, with a header row: name,class,detail,quantity,avg_price,current_price. Class is one of Stocks, Mutual funds, ETFs, Gold, Bonds.</p>
+      <input class="f" type="file" id="csvFile" accept=".csv,text/csv">
+      <div class="msg" id="csvMsg" role="status"></div>
+    </div>
+    <div class="sec">
+      <h3>Remove everything</h3>
+      <p>Deletes all holdings and history stored in this browser.</p>
+      <button class="btn danger sm" id="wipe">Delete my data</button>
+    </div>
+  </details>
+
   <section class="card" style="margin-top:16px">
     <div class="tools">
       <div class="tabs" id="filters" role="group" aria-label="Asset class filter"></div>
       <input type="search" id="q" placeholder="Search holdings" aria-label="Search holdings">
     </div>
     <div class="tbl"><table><thead><tr id="thead"></tr></thead><tbody id="body"></tbody></table></div>
-    <p class="foot" id="note">Select a row for units, average cost and price.</p>
+    <p class="foot">Select a row to see details, update its price or delete it.</p>
   </section>
 </div>
 <script src="/app.js"></script>

@@ -68,3 +68,15 @@ tr.det span{margin-right:22px}tr.det b{color:var(--ink);font-weight:500}
 @media (prefers-reduced-motion:reduce){.prog li.on::before{animation:none}}
 .out{font:inherit;font-size:13px;border:1px solid var(--line);background:transparent;color:var(--ink);padding:5px 12px;border-radius:6px;cursor:pointer;margin-left:10px}
 @media (max-width:820px){.grid{grid-template-columns:1fr}}
+.manage summary{cursor:pointer;font-weight:500;font-size:16px}
+.manage .sec{border-top:1px solid var(--line);margin-top:16px;padding-top:14px}
+.manage h3{font:600 15px "IBM Plex Sans";margin:0 0 4px}
+.manage p{margin:0 0 10px;color:var(--mute);font-size:13.5px}
+.frm{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;align-items:end}
+.frm label{font-size:13px;color:var(--mute);display:block;margin-bottom:4px}
+.frm .f,.manage .f{padding:8px 10px;font-size:14px}
+.msg{font-size:13.5px;margin-top:8px;min-height:18px}.msg.bad{color:var(--loss)}.msg.good{color:var(--gain)}
+.btn.sm{margin-top:0;padding:8px 14px;font-size:14px}
+.btn.danger{background:transparent;color:var(--loss);border:1px solid var(--loss)}
+.edit{display:inline-flex;gap:8px;align-items:center;margin-left:8px}
+.edit input{width:110px}
